@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Unit Converter</title>
+</head>
+
+<body>
+
+<h1>Basic Unit Converter</h1>
+
+<p>
+This app allows users to convert between common measurement units.
+Users can enter a numerical value and select a conversion type to convert
+between meters and feet, kilograms and pounds, or Celsius and Fahrenheit.
+</p>
+
+<form method="POST">
+
+<label>Enter Value:</label>
+<input type="text" name="value" required>
+
+<br><br>
+
+<label>Select Conversion:</label>
+<select name="conversion">
+
+<option value="m_to_ft">Meters → Feet</option>
+<option value="ft_to_m">Feet → Meters</option>
+
+<option value="kg_to_lb">Kilograms → Pounds</option>
+<option value="lb_to_kg">Pounds → Kilograms</option>
+
+<option value="c_to_f">Celsius → Fahrenheit</option>
+<option value="f_to_c">Fahrenheit → Celsius</option>
+
+</select>
+
+<br><br>
+
+<button type="submit">Convert</button>
+
+</form>
+
+{% if result %}
+<h2>Result: {{ result }}</h2>
+{% endif %}
+
+</body>
+</html>
