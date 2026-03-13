@@ -26,19 +26,17 @@ def convert(value, conversion):
 
 
 @app.route("/", methods=["GET","POST"])
-def index():
+def home():
 
     result = None
 
     if request.method == "POST":
-
         value = float(request.form["value"])
         conversion = request.form["conversion"]
-
         result = convert(value, conversion)
 
     return render_template("index.html", result=result)
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, host="0.0.0.0", port=8080)
